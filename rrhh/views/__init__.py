@@ -1,0 +1,1 @@
+# rrhh/views/__init__.py
