@@ -1,25 +1,19 @@
-# store/serializers/Cargo.py
+# rrhh/serializers/cargo.py
 from rest_framework import serializers
-from django.utils.text import slugify
 from rrhh.models import Cargo
 
 
 class CargoSerializer(serializers.ModelSerializer):
-  
 
     class Meta:
         model  = Cargo
-        fields = [
-            'id', 'nombre_cargo', 'salario', 'description',
-            'is_active', 'created_at',
-        ]
+        fields = ['id', 'nombre_cargo', 'salario', 'descripcion', 'is_active', 'created_at']
         read_only_fields = ['id', 'created_at']
 
-
-    def validate_nombre(self, value):
-        qs = Cargo.objects.filter(nombre__iexact=value)
+    def validate_nombre_cargo(self, value):
+        qs = Cargo.objects.filter(nombre_cargo__iexact=value)
         if self.instance:
             qs = qs.exclude(pk=self.instance.pk)
         if qs.exists():
-            raise serializers.ValidationError('A Cargo with this nombre already exists.')
+            raise serializers.ValidationError('Ya existe un cargo con este nombre.')
         return value
